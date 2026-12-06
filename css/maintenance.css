@@ -2,10 +2,9 @@
   --red: #CF1C3C;
   --gray: #4A4545;
   --pink: #F4D0D7;
-  --paper: #fffafa;
-  font-family: "Zen Maru Gothic", "Hiragino Sans", "Yu Gothic", sans-serif;
   color: var(--gray);
-  background: #fcf1f3;
+  background: #fffafa;
+  font-family: "Hiragino Sans", "Yu Gothic", Meiryo, sans-serif;
 }
 
 * {
@@ -15,133 +14,112 @@
 body {
   display: grid;
   grid-template-rows: 1fr auto;
-  gap: 1.5rem;
   min-block-size: 100vh;
-  margin: 0;
-  padding: clamp(1rem, 4vw, 3rem);
-  background: radial-gradient(ellipse at 85% 5%, var(--pink), transparent 45%);
+  min-block-size: 100svh;
+  inline-size: min(calc(100% - 3rem), 50rem);
+  margin: 0 auto;
 }
 
 .maintenance {
   display: grid;
-  grid-template-columns: 1fr 1fr;
+  grid-template-columns: minmax(0, 0.9fr) minmax(0, 1.1fr);
+  align-items: center;
   align-self: center;
-  inline-size: min(100%, 69rem);
-  margin-inline: auto;
-  overflow: hidden;
-  border: 1px solid #4a45452b;
-  border-block-start: 4px solid var(--red);
-  border-radius: 1.5rem;
-  background: var(--paper);
-  box-shadow: 0 1.25rem 4rem #4a45451c;
+  gap: clamp(1.5rem, 5vw, 4.5rem);
+  padding-block: clamp(2.5rem, 7vw, 6rem);
 }
 
 .maintenance__copy {
-  align-self: center;
-  padding: clamp(1.75rem, 5vw, 4.5rem);
+  padding-inline-start: clamp(0rem, 3vw, 2rem);
 }
 
 .maintenance__logo {
   display: block;
-  inline-size: min(64%, 14rem);
+  inline-size: min(100%, 12rem);
   block-size: auto;
-  margin-block-end: 1.25rem;
+  margin-block-end: 1.75rem;
 }
 
 h1 {
   margin: 0;
-  font-size: clamp(2.75rem, 6.5vw, 5.5rem);
-  font-weight: 900;
-  line-height: 1.04;
-  letter-spacing: -0.045em;
+  font-family: "Klee One", "Yu Mincho", serif;
+  font-size: clamp(2rem, 4.5vw, 3.25rem);
+  font-weight: 600;
+  line-height: 1.28;
 }
 
-h1 span {
-  color: var(--red);
-}
-
-.maintenance__copy p {
-  margin-block: 1.5rem;
-  font-size: clamp(0.96rem, 1.6vw, 1.125rem);
-  line-height: 1.7;
+h1::after {
+  display: block;
+  inline-size: 3rem;
+  block-size: 0.25rem;
+  margin-block-start: 0.8rem;
+  background: var(--pink);
+  content: "";
+  transform: rotate(-3deg);
 }
 
 .maintenance__link {
   display: inline-flex;
   align-items: center;
-  gap: 0.75rem;
   min-block-size: 2.75rem;
-  padding: 0.65rem 1.1rem;
-  border: 1px solid var(--red);
-  border-radius: 999px;
-  color: white;
-  background: var(--red);
+  margin-block-start: 1rem;
+  color: var(--red);
+  font-size: 0.9375rem;
   font-weight: 700;
-  line-height: 1.25;
-  text-decoration: none;
+  text-decoration-thickness: 1px;
+  text-underline-offset: 0.3em;
 }
 
 .maintenance__link:hover {
-  border-color: var(--gray);
-  background: var(--gray);
+  text-decoration-thickness: 2px;
 }
 
 .maintenance__link:focus-visible {
-  outline: 2px solid var(--gray);
+  outline: 2px solid var(--red);
   outline-offset: 4px;
-}
-
-.maintenance__art {
-  position: relative;
-  isolation: isolate;
-  display: grid;
-  place-items: center;
-  min-inline-size: 0;
-  padding: clamp(1rem, 3vw, 2.5rem);
-  background:
-    radial-gradient(circle, #4a45452b 1px, transparent 1px) 0 0 / 1rem 1rem,
-    linear-gradient(145deg, #fff8f9, var(--pink));
-}
-
-.maintenance__art::before {
-  position: absolute;
-  z-index: -1;
-  inset-inline: 10%;
-  inline-size: 80%;
-  aspect-ratio: 1;
-  border: 1px solid #cf1c3c4d;
-  border-radius: 50%;
-  background: #fffafa9c;
-  content: "";
 }
 
 .maintenance__art img {
   display: block;
-  inline-size: min(100%, 29rem);
+  inline-size: min(100%, 24rem);
   block-size: auto;
+  margin-inline: auto;
 }
 
 footer {
-  color: var(--gray);
-  font-size: 0.875rem;
-  text-align: center;
+  padding-block: 1.125rem;
+  border-block-start: 1px solid #e9dbde;
+  font-size: 0.75rem;
 }
 
-@media (max-width: 42rem) {
-  body {
-    padding: 1rem;
-  }
-
+@media (max-width: 38rem) {
   .maintenance {
     grid-template-columns: 1fr;
+    justify-items: center;
+    gap: 1.25rem;
+    padding-block: 2rem;
+  }
+
+  .maintenance__copy {
+    padding-inline-start: 0;
+    text-align: center;
+  }
+
+  .maintenance__logo,
+  h1::after {
+    margin-inline: auto;
+  }
+
+  .maintenance__logo {
+    inline-size: min(100%, 10.5rem);
+    margin-block-end: 1.25rem;
   }
 
   .maintenance__art img {
-    inline-size: min(100%, 15rem);
+    inline-size: min(100%, 13rem);
   }
 
-  .maintenance__art::before {
-    inset-inline: auto;
-    inline-size: min(72%, 15rem);
+  footer {
+    text-align: center;
   }
 }
