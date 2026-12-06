@@ -1,7 +1,6 @@
 :root {
   --red: #CF1C3C;
   --gray: #4A4545;
-  --pink: #F4D0D7;
   --paper: #fffafa;
   color: var(--gray);
   background: var(--paper);
@@ -83,19 +82,10 @@ body.entry-logo-lock {
 
 h1 {
   margin: 0;
-  font-size: clamp(2rem, 4.5vw, 3.25rem);
+  font-size: clamp(2rem, 4.5vw, 3rem);
   font-weight: 700;
   line-height: 1.28;
-}
-
-h1::after {
-  display: block;
-  inline-size: 3rem;
-  block-size: 0.25rem;
-  margin-block-start: 0.8rem;
-  background: var(--pink);
-  content: "";
-  transform: rotate(-3deg);
+  white-space: nowrap;
 }
 
 .maintenance__link {
@@ -145,14 +135,10 @@ footer {
     text-align: center;
   }
 
-  .maintenance__logo,
-  h1::after {
-    margin-inline: auto;
-  }
-
   .maintenance__logo {
     inline-size: min(100%, 10.5rem);
     margin-block-end: 1.25rem;
+    margin-inline: auto;
   }
 
   .maintenance__art img {
