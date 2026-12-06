@@ -83,9 +83,8 @@ body.entry-logo-lock {
 
 h1 {
   margin: 0;
-  font-family: "Klee One", "Yu Mincho", serif;
   font-size: clamp(2rem, 4.5vw, 3.25rem);
-  font-weight: 600;
+  font-weight: 700;
   line-height: 1.28;
 }
 
