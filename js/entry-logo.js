@@ -44,7 +44,7 @@ document.addEventListener("DOMContentLoaded", () => {
       src="assets/images/ui/logo/logo.png"
       alt="秩序めあのロゴ"
       width="200"
-      height="200"
+      height="100"
     >
   `;
 
